@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Orçamento</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Arial, Helvetica, sans-serif;
+        color: #e7e7e7;
+      }
+
+      body {
+        background-color: #fff;
+      }
+
+      @page {
+        size: A4;
+        margin: 0;
+        -webkit-print-color-adjust: exact;
+      }
+
+      .page1,
+      .page2,
+      .page3,
+      .page4 {
+        width: 210mm;
+        min-height: 297mm;
+      }
+      /* Page 1 */
+
+      .page1 {
+        page-break-after: always;
+        break-after: page;
+        min-height: 297mm;
+        height: 297mm;
+        width: 210mm;
+        height: 100%;
+        background-color: #504f44;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .page1 img {
+        width: 14cm;
+        height: 8cm;
+        padding: 1cm 1cm;
+        background-color: #504f44;
+      }
+
+      .page1 .imgContainer {
+        background-color: #e7e7e7;
+        max-height: 8cm;
+        width: 100%;
+        margin-top: 95mm;
+        margin-bottom: 30mm;
+      }
+
+      .imgBackground {
+        background-color: #504f44;
+        display: inline-block;
+        padding: 10px 0;
+      }
+
+      .page1 .page1Text {
+        margin-top: 10mm;
+        margin-bottom: 20mm;
+      }
+
+      .page1 h1 {
+        font-size: 35pt;
+        letter-spacing: 5px;
+        margin-bottom: 0.3cm;
+      }
+
+      .page1 h2 {
+        font-size: 30pt;
+        letter-spacing: 3px;
+        margin-bottom: 2cm;
+      }
+
+      .page1 p {
+        font-size: 16pt;
+        letter-spacing: 2px;
+      }
+
+      /* page 2 */
+
+      .page2 {
+        margin: 5px 0;
+        max-height: 297mm;
+        height: 297mm;
+        width: 210mm;
+        background-color: #504f44;
+        padding: 20mm 0 0 0;
+        display: flex;
+        flex-direction: column;
+        overflow-y: hidden;
+        overflow-x: hidden;
+      }
+
+      .page2Header {
+        padding-top: 10mm;
+      }
+
+      .page2Header h1 {
+        font-size: 34pt;
+        color: #e4e4e4;
+      }
+
+      .page2Header,
+      .page2 p {
+        padding-left: 20mm;
+      }
+
+      .page2Content {
+        display: flex;
+        margin-top: 20px;
+        gap: 8mm;
+      }
+
+      .page2 img {
+        margin-top: 2mm;
+        height: 22cm;
+        border-top-left-radius: 10px;
+      }
+
+      .page2Content p {
+        text-align: justify;
+        line-height: 1.7;
+        color: #dfd9cf;
+      }
+
+      .linhaWhite {
+        position: relative;
+        height: 2px;
+        width: 140mm;
+        left: -20mm;
+        background-color: #e7e7e7;
+      }
+
+      #page2P {
+        line-height: 1.7;
+        color: #ecd8bd;
+        font-style: italic;
+      }
+
+      #page2P,
+      .page2 p {
+        letter-spacing: 10;
+      }
+
+      #assLincoln {
+        height: 25mm;
+        margin-top: 10mm;
+        margin-left: 15mm;
+      }
+
+      /* Page 3 */
+
+      .page3 {
+        margin: 5px 0;
+        max-height: 297mm;
+        height: 297mm;
+        width: 210mm;
+        background-color: #504f44;
+        padding: 20mm 0 0 0;
+        display: flex;
+        flex-direction: column;
+        overflow-y: hidden;
+        overflow-x: hidden;
+      }
+
+      .page3 p {
+        text-align: justify;
+        line-height: 1.7;
+        color: #dfd9cf;
+      }
+
+      .page3Header {
+        padding-top: 10mm;
+      }
+
+      .page3Header h1 {
+        font-size: 34pt;
+        color: #e4e4e4;
+      }
+
+      .page3Header,
+      .page3TextContainer1 {
+        padding-left: 20mm;
+      }
+
+      .page3TextContainer1 {
+        max-width: 100mm;
+      }
+
+      .page3TextContainer2 {
+        margin-top: 75mm;
+        max-width: 90mm;
+      }
+
+      .page3Content {
+        display: flex;
+        margin-top: 20px;
+        gap: 8mm;
+      }
+
+      .page3TextContainer1 img {
+        height: 300px;
+        border-radius: 10px;
+      }
+
+      .page3TextContainer2 img {
+        width: 100%;
+        border-radius: 10px;
+      }
+
+      /* page 4 */
+
+      .page4 {
+        margin: 5px 0;
+        max-height: 297mm;
+        height: 297mm;
+        width: 210mm;
+        background-color: #fff;
+        display: flex;
+        flex-direction: column;
+        overflow-y: hidden;
+        overflow-x: hidden;
+      }
+
+      .page4 img {
+        width: 500px;
+        margin: 0 auto;
+        border-bottom-left-radius: 10px;
+        border-bottom-right-radius: 10px;
+      }
+
+      .page4 p {
+        text-align: justify;
+        line-height: 1.7;
+        color: #504f44;
+        max-width: 150mm;
+      }
+
+      .page4Header {
+        padding-top: 5mm;
+      }
+      .linhablack {
+        position: relative;
+        height: 2px;
+        width: 150mm;
+        left: -30mm;
+        background-color: #504f44;
+
+      }
+
+      .page4Header h1 {
+        font-size: 34pt;
+        color: #504f44;
+      }
+
+      .page4Header,
+      .page4TextContainer1 {
+        padding-left: 30mm;
+      }
+
+      #page4P1 {
+        margin-top: 5mm;
+        padding-left: 30mm;
+      }
+
+      #page4P2 {
+        padding-left: 50mm;
+        margin-bottom: 15mm;
+        min-width: 90%;
+      }
+
+      .valor {
+        padding-left: 30mm;
+        color: #504f44;
+      }
+
+      .valor h2 {
+        color: #504f44;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Página 1 -->
+    <div class="page1">
+      <div class="imgContainer">
+        <div class="imgBackground"><img src="/templates/img/logo.png" /></div>
+      </div>
+      <h1>PROPOSTA COMERCIAL</h1>
+      <h2 class="cliente">{{cliente}}</h2>
+      <p class="data">{{data}}</p>
+    </div>
+
+    <!-- Página 2 -->
+    <div class="page2">
+      <div class="page2Header">
+        <h1>
+          SOBRE A <br />
+          NOSSA <br />
+          MARCENARIA
+        </h1>
+        <div class="linhaWhite"></div>
+      </div>
+
+      <div class="page2Content">
+        <div class="page2TextContainer">
+          <p>
+            Com mais de 30 anos de experiência na área, a Lincoln - Soluções em
+            Móveis é reconhecida pelos cuidados e carinho em todos os seus
+            projetos, utilzando os mais altos padrões de qualidade tanto em
+            material, quanto nos estilos utilizados, atualizando constantemente
+            seu layout com as mais novas tendências de mercado.
+          </p>
+          <br /><br />
+          <p id="page2P">
+            "Antes mesmo de falar de produto, nós priorizamos cuidar de pessoas,
+            entendendo suas opiniões e estilos, auxiliando os clientes a
+            externarem de forma visual suas ideias, vislumbrando assim, a
+            realização de seus sonhos para sua residência. É esse cuidado que
+            nos torna únicos no mercado."
+          </p>
+          <img
+            src="/templates/img/Captura de tela 2026-01-27 223815.png"
+            id="assLincoln"
+          />
+        </div>
+        <div class="page2ImgContainer">
+          <img
+            src="/templates/img/Captura de tela 2026-01-27 213522.png"
+            alt=""
+          />
+        </div>
+      </div>
+    </div>
+
+    <!-- Página 3 -->
+    <div class="page3">
+      <div class="page3Header">
+        <h1>
+          NOSSOS <br />
+          SERVIÇOS <br />
+        </h1>
+        <div class="linhaWhite"></div>
+      </div>
+      <div class="page3Content">
+        <div class="page3TextContainer1">
+          <p>
+            Dentre a gama de serviços que prestamos, está a fabricação, onde
+            desenvolvemos o projeto (ou o recebemos do arquiteto), e elaboramos
+            a melhor forma de executá-lo, auxiliando da melhor forma, em como o
+            móvel poderá ficar além de bonito, funcional.
+          </p>
+          <br />
+          <img src="/templates/img/beliche.png" alt="" />
+          <br /><br />
+          <p>
+            e por fim, também trabalhamos com assistência técnica, onde o
+            cliente tem a demanda por reparo em seu móvel que está com má
+            funcionalidade, e prontamente prestamos o suporte necessário para
+            deixá-lo funcional novamente.
+          </p>
+        </div>
+        <div class="page3TextContainer2">
+          <p>
+            Também trabalhamos com reformas, onde o cliente nos demanda uma
+            repaginada no visual do seu atual móvel, e o auxiliamos a encontrar
+            a melhor solução para que seu antigo móvel, fique de cara nova, e
+            com novas funcionalidades.
+          </p>
+          <br />
+          <img src="/templates/img/portaCurva.png" alt="" />
+        </div>
+      </div>
+    </div>
+
+    <!-- Página 4 -->
+    <div class="page4">
+      <img src="/templates/img/orcamentoIMG.png" alt="" />
+
+      <div class="page4Header">
+        <h1>ORÇAMENTO <br /></h1>
+        <div class="linhablack"></div>
+      </div>
+
+      <div class="page4Content">
+        <div class="page4TextContainer">
+          <p class="orcamento" id="page4P1">{{orcamento}}</p>
+
+          <br /><br />
+          <p class="excludentes" id="page4P2">{{excludentes}}</p>
+        </div>
+        <div class="valor">
+          <h2>Total</h2>
+          <h2>{{valor}}</h2>
+          <br />
+          <h2>Forma de Pagamento</h2>
+          <p>{{pagamento}}</p>
+          <br />
+          <h2>Prazo de Entrega</h2>
+          <p>{{prazo}}</p>
+          <br />
+          <h2>Observações</h2>
+          <p>{{obs}}</p>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
